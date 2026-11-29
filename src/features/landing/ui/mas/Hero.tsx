@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon, type NombreIcono } from "@/components/ui/Icon";
 import { textos } from "@/lib/textos";
 import { Aparece } from "./Aparece";
+import { Mancha } from "./Dibujos";
 
 const t = textos.landing;
 const m = t.hero.mock;
@@ -94,32 +95,36 @@ function Celular() {
   );
 }
 
+const pegatina = "absolute z-20 rounded-full border-4 border-white px-3.5 py-2 text-[13px] font-extrabold text-teal-oscuro shadow-[0_12px_16px_-10px_rgba(1,60,71,0.5)] max-md:hidden";
 export function Hero({ conSesion }: { conSesion: boolean }) {
   return (
-    <section className="relative overflow-hidden bg-white">
-      {/* Aurora: manchas suaves de color detrás de todo */}
-      <div aria-hidden="true" className="absolute -left-24 top-16 size-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(153,225,248,0.6),transparent)]" />
-      <div aria-hidden="true" className="absolute -right-20 top-0 size-[560px] rounded-full bg-[radial-gradient(closest-side,rgba(242,158,187,0.5),transparent)]" />
-      <div aria-hidden="true" className="absolute left-1/3 top-[320px] size-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(207,194,245,0.65),transparent)]" />
+    <section className="relative overflow-hidden bg-ficha-celeste bg-[radial-gradient(#fff_2px,transparent_2.4px)] [background-size:34px_34px]">
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-5 pb-20 pt-32 min-[880px]:grid-cols-[1.05fr_0.95fr] min-[880px]:px-10 min-[880px]:pt-36">
         <Aparece alCargar className="flex flex-col items-center gap-5 text-center min-[880px]:items-start min-[880px]:text-left">
           <h1 className="font-logo text-[44px] font-semibold leading-[1.1] tracking-[-0.01em] text-teal-oscuro min-[880px]:text-[72px]">
             {t.hero.tituloInicio} <span className="text-teal">{t.hero.tituloMarca}</span>
           </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-texto-2 min-[880px]:text-xl">{t.hero.texto}</p>
+          <p className="max-w-xl text-lg leading-relaxed text-teal-oscuro/80 min-[880px]:text-xl">{t.hero.texto}</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link href={conSesion ? "/inicio" : "/login"} data-cta="" className={`${boton} bg-teal-oscuro text-white hover:bg-teal`}>
               {conSesion ? t.irAlPanel : t.empezar}
             </Link>
-            <a href="#como" data-cta="" className={`${boton} bg-gris-100 text-teal-oscuro hover:bg-gris-50`}>
+            <a href="#como" data-cta="" className={`${boton} bg-white text-teal-oscuro hover:bg-gris-50`}>
               {t.hero.verComo}
             </a>
           </div>
         </Aparece>
 
         <Aparece alCargar delay={0.15} className="relative mx-auto h-[680px] w-full max-w-[480px] md:h-[720px]">
+          {/* Mancha blanca detrás del celular */}
+          <Mancha className="absolute -left-10 top-10 w-[580px] max-w-none text-white" />
           <Celular />
-          <div className={`${tarjeta} -left-6 top-40 w-56 -rotate-3 motion-safe:animate-flotar`}>
+          {/* Punch, como sticker. Cuando haya una pose nueva, cambiar solo el src. */}
+          <Image src="/punch.svg" alt="" width={210} height={200} className="absolute -right-6 top-[27rem] z-20 w-44 rotate-[8deg] motion-safe:animate-flotar max-md:hidden [filter:drop-shadow(3px_0_0_#fff)_drop-shadow(-3px_0_0_#fff)_drop-shadow(0_3px_0_#fff)_drop-shadow(0_-3px_0_#fff)_drop-shadow(0_16px_10px_rgba(1,60,71,0.25))]" />
+          <span className={`${pegatina} left-2 top-[15rem] -rotate-6 bg-ficha-rosa`}>{m.sellos[0]}</span>
+          <span className={`${pegatina} right-2 top-[13rem] rotate-[5deg] bg-ficha-amarillo`}>{m.sellos[1]}</span>
+          <span className={`${pegatina} bottom-1 left-40 -rotate-3 bg-ficha-lila`}>{m.sellos[2]}</span>
+          <div className={`${tarjeta} -left-6 top-[19rem] w-56 -rotate-3 motion-safe:animate-flotar`}>
             <div className="flex items-start gap-3">
               <Ficha icono="moneda" color="bg-ficha-verde" />
               <div>
@@ -129,7 +134,7 @@ export function Hero({ conSesion }: { conSesion: boolean }) {
             </div>
             <p className="mt-2.5 inline-block rounded-lg bg-ficha-verde px-2 py-1 text-[11px] font-semibold text-teal-oscuro">{m.ganancia.cambio}</p>
           </div>
-          <div className={`${tarjeta} -right-8 top-[26rem] w-56 rotate-3 motion-safe:animate-flotar [animation-delay:-1.5s]`}>
+          <div className={`${tarjeta} left-28 top-[35rem] w-60 rotate-2 motion-safe:animate-flotar [animation-delay:-1.5s]`}>
             <div className="flex items-center justify-between">
               <p className="text-sm font-bold text-teal-oscuro">{m.pedido.titulo}</p>
               <span className="rounded-lg bg-ficha-verde px-2 py-0.5 text-xs font-semibold text-teal-oscuro">{m.pedido.estado}</span>

@@ -52,6 +52,7 @@ export const landing = {
       pedido: { titulo: "Pedido #12", cliente: "Ana Martínez", detalle: "Funda silicón fucsia", estado: "Enviado", total: "$15.00" },
       pago: { titulo: "Pago recibido", texto: "Ana Martínez · $15.00" },
       poco: { titulo: "Quedan 2", texto: "Funda lunares verde" },
+      sellos: ["¡Apartado!", "Nuevo", "-20 %"],
     },
   },
   marquesina: ["Publicado", "Apartado", "Cobrado", "Enviado", "Cuadrado"],
