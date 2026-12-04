@@ -23,6 +23,8 @@ const fredoka = Fredoka({
 
 export const metadata: Metadata = {
   metadataBase: new URL(urlSitio),
+  // Prueba de propiedad del sitio para Google Search Console (la pide la verificación de la marca de OAuth)
+  verification: { google: "6VokPb3QI-Q7RfRYWbrtKr6KyvCsLj4T4HlDRuDVgtg" },
   title: { default: textos.nombre, template: `%s · ${textos.nombre}` },
   description: textos.descripcion,
   applicationName: textos.nombre,
