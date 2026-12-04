@@ -1,4 +1,4 @@
-import { Gorila } from "@/components/ui/Gorila";
+import { Gorila } from "../marca/Gorila";
 import { textos } from "@/lib/textos";
 
 const t = textos.landing;

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Encabezado } from "@/features/landing/ui/Encabezado";
 import { LandingMas } from "@/features/landing/ui/mas/LandingMas";
-import { Pie } from "@/components/ui/Pie";
+import { Pie } from "@/features/landing/ui/marca/Pie";
 import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createClient } from "@/lib/supabase/server";
+import { marca } from "@/features/landing/ui/marca/textos";
 import { textos } from "@/lib/textos";
 
 export const metadata: Metadata = {
@@ -17,13 +18,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Datos estructurados: qué es Punch (una aplicación gratis para empezar) y sus preguntas frecuentes, para los buscadores.
+// Datos estructurados: qué es Lote (una aplicación gratis para empezar) y sus preguntas frecuentes, para los buscadores.
 const datosEstructurados = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: textos.nombre,
+      name: marca.nombre,
       description: textos.landing.descripcion,
       url: urlSitio,
       applicationCategory: "BusinessApplication",
@@ -59,13 +60,23 @@ export default async function Landing() {
         {textos.landing.saltar}
       </a>
       <Encabezado conSesion={conSesion} />
-      <main id="contenido" className="relative overflow-x-clip bg-white">
+      <main id="contenido" className="overflow-x-clip">
         <M.Hero conSesion={conSesion} />
+        <M.Cinta />
         <M.Problema />
-        <M.Beneficios />
+        <M.Ola de="var(--color-rosa-palido, #fdeaf1)" a="var(--color-celeste-palido, #e2f4fc)" />
         <M.Pasos />
+        <M.Ola de="var(--color-celeste-palido, #e2f4fc)" a="white" />
+        <M.Funciones />
+        <M.Ola de="white" a="var(--color-mango, #ff9a2e)" />
+        <M.Buscar />
+        <M.Ola de="var(--color-mango, #ff9a2e)" a="var(--color-crema, #fff7e8)" />
+        <M.Principios />
+        <M.Ola de="var(--color-crema, #fff7e8)" a="var(--color-limon, #ffe27a)" />
         <M.Precios conSesion={conSesion} />
+        <M.Ola de="var(--color-limon, #ffe27a)" a="var(--color-celeste-palido, #e2f4fc)" />
         <M.Preguntas />
+        <M.Ola de="var(--color-celeste-palido, #e2f4fc)" a="var(--color-teal-oscuro, #003844)" />
         <M.Cierre conSesion={conSesion} />
       </main>
       <Pie />

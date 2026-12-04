@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { PaginaAyuda } from "@/features/ayuda/ui/PaginaAyuda";
-import { BotonLanding } from "@/features/landing/ui/comun";
+import { BotonPublico } from "@/components/ui/BotonPublico";
 import { Pie } from "@/components/ui/Pie";
 import { JsonLd } from "@/lib/jsonld";
 import { createClient } from "@/lib/supabase/server";
@@ -41,9 +41,9 @@ export default async function AyudaPage() {
           <Link href="/" aria-label={textos.nombre}>
             <Logo />
           </Link>
-          <BotonLanding href={conSesion ? "/inicio" : "/login"} chico>
+          <BotonPublico href={conSesion ? "/inicio" : "/login"} chico>
             {conSesion ? textos.landing.irAlPanel : textos.landing.entrar}
-          </BotonLanding>
+          </BotonPublico>
         </header>
         <main className="mx-auto w-full max-w-[1100px] px-4 pb-16 md:px-6">
           <PaginaAyuda conSesion={conSesion} />

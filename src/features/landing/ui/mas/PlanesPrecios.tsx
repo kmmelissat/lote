@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Icon, type NombreIcono } from "@/components/ui/Icon";
+import { LotitoMas, type PoseLotito } from "../marca/LotitoMas";
 import { textos } from "@/lib/textos";
 import { BotonLanding } from "../comun";
 import { ApareceCaja, ApareceGrupo } from "./Aparece";
@@ -21,12 +22,12 @@ const OPCIONES: { valor: Periodo; texto: string }[] = [
 type Tope = { n: string; t: string; sr?: string };
 type Linea = { icono: string; texto: string };
 
-// Cada plan tiene su color
+// Cada plan es un papelito pegado: su color, su giro, su cinta y su Lotito
 const ESTILO = {
-  gratis: { fondo: "", icono: "bg-white" },
-  emprendedor: { fondo: "", icono: "bg-white" },
-  negocio: { fondo: "", icono: "bg-white" },
-} as const satisfies Record<string, { fondo: string; icono: string }>;
+  gratis: { fondo: "bg-celeste", giro: "md:-rotate-1", cinta: "left-8 rotate-3", pose: "saluda", icono: "bg-celeste-palido" },
+  emprendedor: { fondo: "bg-mango", giro: "md:rotate-0", cinta: "left-1/2 -translate-x-1/2 -rotate-2", pose: "calculadora", icono: "bg-limon" },
+  negocio: { fondo: "bg-rosa", giro: "md:rotate-1", cinta: "right-8 -rotate-3", pose: "celular", icono: "bg-rosa-palido" },
+} as const satisfies Record<string, { fondo: string; giro: string; cinta: string; pose: PoseLotito; icono: string }>;
 
 function Topes({ topes }: { topes: readonly Tope[] }) {
   return (
@@ -35,9 +36,9 @@ function Topes({ topes }: { topes: readonly Tope[] }) {
         <li
           key={x.t}
           aria-label={x.sr}
-          className="flex flex-col items-center justify-center rounded-2xl bg-white px-1 py-2 text-center"
+          className="flex flex-col items-center justify-center rounded-2xl border border-teal-oscuro bg-white px-1 py-2 text-center shadow-dura-chica"
         >
-          <span aria-hidden={x.sr ? "true" : undefined} className="text-3xl font-bold leading-none text-teal-oscuro">
+          <span aria-hidden={x.sr ? "true" : undefined} className="text-3xl font-extrabold leading-none text-teal-oscuro">
             {x.n}
           </span>
           <span aria-hidden={x.sr ? "true" : undefined} className="mt-1 text-xs font-bold leading-tight text-teal-oscuro/80">
@@ -49,12 +50,12 @@ function Topes({ topes }: { topes: readonly Tope[] }) {
   );
 }
 
-function Lista({ lista, tono, oscuro }: { lista: readonly Linea[]; tono: string; oscuro: boolean }) {
+function Lista({ lista, tono }: { lista: readonly Linea[]; tono: string }) {
   return (
     <ul className="flex flex-col gap-2.5">
       {lista.map((l) => (
-        <li key={l.texto} className={`flex items-center gap-3 text-[16px] font-medium ${oscuro ? "text-white" : "text-teal-oscuro"}`}>
-          <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg text-teal-oscuro ${tono}`}>
+        <li key={l.texto} className="flex items-center gap-3 text-[16px] font-medium text-teal-oscuro">
+          <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg border border-teal-oscuro ${tono}`}>
             <Icon nombre={l.icono as NombreIcono} className="size-4" />
           </span>
           {l.texto}
@@ -68,17 +69,17 @@ function Lista({ lista, tono, oscuro }: { lista: readonly Linea[]; tono: string;
 function Precio({ plan, periodo }: { plan: PlanDePago | null; periodo: Periodo }) {
   if (!plan) {
     return (
-      <p className="rounded-2xl bg-white p-4 text-5xl font-bold leading-none tracking-tighter text-teal-oscuro">
+      <p className="rounded-2xl border border-dashed border-teal-oscuro bg-white/70 p-4 text-5xl font-extrabold leading-none tracking-tighter text-teal-oscuro">
         $0 <span className="text-sm font-bold tracking-normal text-teal-oscuro/80">{p.paraSiempre}</span>
       </p>
     );
   }
   const anual = periodo === "anual";
   return (
-    <div className="flex flex-col gap-1 rounded-2xl bg-white p-4">
+    <div className="flex flex-col gap-1 rounded-2xl border border-dashed border-teal-oscuro bg-white/70 p-4">
       <div className="flex items-center gap-3">
-        <p className="text-5xl font-bold leading-none tracking-tighter text-teal-oscuro">$0</p>
-        <span className=" rounded-md bg-ficha-amarillo px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-teal-oscuro">
+        <p className="text-5xl font-extrabold leading-none tracking-tighter text-teal-oscuro">$0</p>
+        <span className="-rotate-3 rounded-md border border-teal-oscuro bg-limon px-2 py-0.5 text-xs font-extrabold uppercase tracking-wide text-teal-oscuro">
           {p.betaEtiqueta}
         </span>
       </div>
@@ -114,28 +115,30 @@ function Plan({
   return (
     <ApareceCaja
       as="article"
-      className={`relative mt-6 flex flex-col rounded-[36px] ${
-        destacado ? "bg-teal-oscuro md:-translate-y-4" : "bg-gris-100"
+      className={`relative mt-6 flex flex-col rounded-[28px] border border-teal-oscuro bg-crema ${e.giro} ${
+        destacado ? "shadow-[10px_10px_0_0_var(--color-teal-oscuro)] md:-translate-y-4" : "shadow-dura"
       }`}
     >
+      <span aria-hidden="true" className={`absolute -top-3 h-6 w-20 rounded-sm border border-teal-oscuro/30 bg-celeste/70 ${e.cinta}`} />
       {destacado && (
-        <span className="absolute -right-3 -top-6 z-10  rounded-full bg-ficha-amarillo px-4 py-1 text-sm font-bold text-teal-oscuro">
+        <span className="absolute -right-3 -top-6 z-10 rotate-6 rounded-full border border-teal-oscuro bg-limon px-4 py-1 text-sm font-extrabold text-teal-oscuro shadow-dura-chica">
           {p.recomendado}
         </span>
       )}
 
-      <div className={`relative px-6 pb-2 pt-8`}>
-        <p className={`text-sm font-bold uppercase tracking-wide ${destacado ? "text-white/70" : "text-teal-oscuro/80"}`}>{plan.lema}</p>
-        <h3 className={`font-logo text-3xl font-semibold leading-none ${destacado ? "text-white" : "text-teal-oscuro"}`}>{plan.nombre}</h3>
-        <p className={`mt-2 max-w-[13rem] text-[15px] font-medium leading-snug ${destacado ? "text-white/80" : "text-teal-oscuro/85"}`}>{plan.texto}</p>
+      <div className={`relative overflow-hidden rounded-t-[24px] border-b-[3px] border-teal-oscuro px-6 pb-5 pt-8 ${e.fondo}`}>
+        <p className="text-sm font-extrabold uppercase tracking-wide text-teal-oscuro/80">{plan.lema}</p>
+        <h3 className="text-3xl font-extrabold leading-none tracking-tight text-teal-oscuro">{plan.nombre}</h3>
+        <p className="mt-2 max-w-[13rem] text-[15px] font-medium leading-snug text-teal-oscuro/85">{plan.texto}</p>
+        <LotitoMas nombre={e.pose} className="absolute -bottom-1 right-2 w-20 md:w-[5.5rem]" />
       </div>
 
       <div className="flex flex-1 flex-col gap-5 p-6">
         <Topes topes={plan.topes} />
         <Precio plan={"mensual" in plan ? plan : null} periodo={periodo} />
-        <p className={`text-sm font-bold ${destacado ? "text-white" : "text-teal-oscuro"}`}>{plan.incluye}</p>
-        <Lista lista={plan.lista} tono={e.icono} oscuro={destacado} />
-        <BotonLanding href={href} enOscuro={destacado} className="mt-auto">
+        <p className="text-sm font-extrabold text-teal-oscuro">{plan.incluye}</p>
+        <Lista lista={plan.lista} tono={e.icono} />
+        <BotonLanding href={href} variante={destacado ? "mango" : "claro"} className="mt-auto">
           {boton}
         </BotonLanding>
       </div>
@@ -151,22 +154,22 @@ export function PlanesPrecios({ conSesion }: { conSesion: boolean }) {
   return (
     <>
       <div role="group" aria-label={p.etiquetaPeriodo} className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex rounded-full bg-gris-100 p-1">
+        <div className="inline-flex rounded-full border border-teal-oscuro bg-white p-1 shadow-dura-chica">
           {OPCIONES.map((o) => (
             <button
               key={o.valor}
               type="button"
               aria-pressed={periodo === o.valor}
               onClick={() => setPeriodo(o.valor)}
-              className={`min-h-11 rounded-full px-5 font-bold transition-colors ${
-                periodo === o.valor ? "bg-teal-oscuro text-white" : "text-teal-oscuro hover:bg-white"
+              className={`min-h-11 rounded-full px-5 font-extrabold transition-colors ${
+                periodo === o.valor ? "bg-teal-oscuro text-crema" : "text-teal-oscuro hover:bg-limon"
               }`}
             >
               {o.texto}
             </button>
           ))}
         </div>
-        <span className=" rounded-full bg-ficha-amarillo px-3 py-1 text-sm font-bold text-teal-oscuro">
+        <span className="-rotate-2 rounded-full border border-teal-oscuro bg-mango px-3 py-1 text-sm font-extrabold text-teal-oscuro">
           {p.ahorroAnual}
         </span>
       </div>
