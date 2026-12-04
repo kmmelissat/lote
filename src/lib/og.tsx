@@ -8,7 +8,7 @@ import { urlFoto } from "./fotos";
 import { textos } from "./textos";
 
 // Lo que comparten las imágenes de vista previa (las que se ven al pegar un enlace en WhatsApp o Instagram):
-// tamaño, colores de la marca, fuentes, el gorila y las fotos ya listas para dibujar.
+// tamaño, colores de la marca, fuentes, el isotipo y las fotos ya listas para dibujar.
 
 export const TAMANO_OG = { width: 1200, height: 630 };
 
@@ -52,12 +52,10 @@ async function cargarFuentes() {
 /** Las fuentes se leen una sola vez por proceso. */
 export const fuentesOg = () => (fuentes ??= cargarFuentes());
 
-let gorila: Promise<string> | null = null;
-/** El isotipo en teal oscuro, listo para un <img>. */
-export function gorilaOg(): Promise<string> {
-  return (gorila ??= readFile(join(process.cwd(), "public/lote-iso.svg"), "utf8").then(
-    (svg) => `data:image/svg+xml;base64,${Buffer.from(svg.replaceAll("#006C67", COLOR.tealOscuro)).toString("base64")}`,
-  ));
+let iso: Promise<string> | null = null;
+/** El isotipo de Punch, listo para un <img>. */
+export function isoOg(): Promise<string> {
+  return (iso ??= readFile(join(process.cwd(), "public/punch.svg"), "utf8").then((svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`));
 }
 
 /**
@@ -76,32 +74,22 @@ export async function fotoOg(ruta: string | null | undefined, lado = 600): Promi
   }
 }
 
-/** El logo de Punch como sticker, igual que en la app: el gorila y "lote" sobre una etiqueta limón. */
-export function LogoOg({ gorila, escala = 1 }: { gorila: string; escala?: number }) {
+/** El logo de Punch, igual que en la app: el isotipo y "punch." en minúscula. */
+export function LogoOg({ iso, escala = 1 }: { iso: string; escala?: number }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignSelf: "flex-start",
-        alignItems: "center",
-        gap: 8 * escala,
-        background: COLOR.limon,
-        border: `${3 * escala}px solid ${COLOR.tealOscuro}`,
-        borderRadius: 16 * escala,
-        boxShadow: `${4 * escala}px ${4 * escala}px 0 0 ${COLOR.tealOscuro}`,
-        padding: `${4 * escala}px ${14 * escala}px ${4 * escala}px ${10 * escala}px`,
-        transform: "rotate(-2deg)",
-      }}
-    >
+    <div style={{ display: "flex", alignSelf: "flex-start", alignItems: "center", gap: 10 * escala }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={gorila} width={34 * escala} height={34 * escala} alt="" />
-      <span style={{ fontFamily: "Fredoka", fontSize: 34 * escala, color: COLOR.tealOscuro, lineHeight: 1 }}>{textos.nombre.toLowerCase()}</span>
+      <img src={iso} width={48 * escala} height={46 * escala} alt="" />
+      <div style={{ display: "flex", fontFamily: "Fredoka", fontSize: 38 * escala, color: COLOR.tealOscuro, lineHeight: 1 }}>
+        {textos.nombre.toLowerCase()}
+        <span style={{ color: COLOR.celeste }}>.</span>
+      </div>
     </div>
   );
 }
 
-/** Una foto pegada como sticker: borde blanco grueso, sombra dura y un giro. Sin foto, un cuadro limón con el gorila. */
-export function StickerOg({ foto, lado, giro, gorila, sombra = COLOR.tealOscuro }: { foto: string | null; lado: number; giro: number; gorila: string; sombra?: string }) {
+/** Una foto pegada como sticker: borde blanco grueso, sombra dura y un giro. Sin foto, un cuadro limón con el isotipo. */
+export function StickerOg({ foto, lado, giro, iso, sombra = COLOR.tealOscuro }: { foto: string | null; lado: number; giro: number; iso: string; sombra?: string }) {
   return (
     <div
       style={{
@@ -119,16 +107,16 @@ export function StickerOg({ foto, lado, giro, gorila, sombra = COLOR.tealOscuro 
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {foto ? <img src={foto} width={lado - 16} height={lado - 16} alt="" style={{ objectFit: "cover" }} /> : <img src={gorila} width={lado / 2.5} height={lado / 2.5} alt="" />}
+      {foto ? <img src={foto} width={lado - 16} height={lado - 16} alt="" style={{ objectFit: "cover" }} /> : <img src={iso} width={lado / 2.5} height={lado / 2.5} alt="" />}
     </div>
   );
 }
 
 /** Si la tienda o el producto ya no existen: la marca sola, para que el enlace igual se vea bien. */
-export function VaciaOg({ gorila }: { gorila: string }) {
+export function VaciaOg({ iso }: { iso: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", height: "100%", background: COLOR.crema }}>
-      <LogoOg gorila={gorila} escala={3} />
+      <LogoOg iso={iso} escala={3} />
     </div>
   );
 }

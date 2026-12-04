@@ -2,7 +2,7 @@ import { nombreBase } from "@/domain";
 import { colorDeMarca } from "@/features/catalog/marca";
 import { listarProductosPublicos, obtenerNegocioPublico, obtenerProductoPublico } from "@/features/catalog/repositorio";
 import { formatearDolares } from "@/lib/formato";
-import { COLOR, fotoOg, gorilaOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
@@ -21,13 +21,13 @@ const dominio = urlSitio.replace(/^https?:\/\//, "");
 export default async function Imagen({ params }: { params: Promise<{ negocio: string; codigo: string }> }) {
   const { negocio: slug, codigo } = await params;
   const supabase = createPublicClient();
-  const [negocio, p, todos, gorila] = await Promise.all([
+  const [negocio, p, todos, iso] = await Promise.all([
     obtenerNegocioPublico(supabase, slug),
     obtenerProductoPublico(supabase, slug, Number(codigo)),
     listarProductosPublicos(supabase, slug).catch(() => []),
-    gorilaOg(),
+    isoOg(),
   ]);
-  if (!negocio || !p) return imagenOg(<VaciaOg gorila={gorila} />);
+  if (!negocio || !p) return imagenOg(<VaciaOg iso={iso} />);
 
   // Con variantes: el rango de precios y todo lo que queda entre todas
   const familia = p.grupo ? todos.filter((o) => o.grupo === p.grupo) : [];
@@ -44,7 +44,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
         <div style={{ display: "flex", position: "absolute", left: 0, top: 0, bottom: 0, width: 28, background: marca }} />
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 560, paddingLeft: 40 }}>
-          <StickerOg foto={foto} lado={460} giro={-3} gorila={gorila} sombra={COLOR.rosa} />
+          <StickerOg foto={foto} lado={460} giro={-3} iso={iso} sombra={COLOR.rosa} />
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: "56px 64px 48px 24px" }}>
@@ -97,7 +97,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
 
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ fontSize: 24, color: COLOR.texto2 }}>{`${dominio}/c/${slug}`}</span>
-            <LogoOg gorila={gorila} escala={0.9} />
+            <LogoOg iso={iso} escala={0.9} />
           </div>
         </div>
       </div>

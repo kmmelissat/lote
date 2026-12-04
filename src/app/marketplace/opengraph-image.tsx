@@ -1,5 +1,5 @@
 import { explorarProductos } from "@/features/catalog/explorar";
-import { COLOR, fotoOg, gorilaOg, imagenOg, LogoOg, StickerOg, TAMANO_OG } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG } from "@/lib/og";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
 
@@ -18,11 +18,11 @@ const COLLAGE = [
 
 /** Explorar: el mismo encabezado de la página (teal, "te encante" subrayado) con productos reales de distintas tiendas. */
 export default async function Imagen() {
-  const [productos, gorila] = await Promise.all([
+  const [productos, iso] = await Promise.all([
     explorarProductos(createPublicClient(), { limite: 12, desde: 0, orden: "recientes" })
       .then((r) => r.productos)
       .catch(() => []),
-    gorilaOg(),
+    isoOg(),
   ]);
   // Uno por tienda, para que se note que son varias
   const unoPorTienda = productos.filter((p, i, todos) => p.foto && todos.findIndex((o) => o.tiendaSlug === p.tiendaSlug) === i);
@@ -44,7 +44,7 @@ export default async function Imagen() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1 }}>
-          <LogoOg gorila={gorila} escala={1.1} />
+          <LogoOg iso={iso} escala={1.1} />
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 50, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1.5 }}>
               <span style={{ whiteSpace: "nowrap" }}>{t.ogExplorarTitulo}</span>
@@ -60,7 +60,7 @@ export default async function Imagen() {
           <div style={{ display: "flex", position: "relative", width: 470, marginRight: 30 }}>
             {fotos.map((foto, i) => (
               <div key={i} style={{ display: "flex", position: "absolute", left: COLLAGE[i].left, top: COLLAGE[i].top }}>
-                <StickerOg foto={foto} lado={230} giro={COLLAGE[i].giro} gorila={gorila} sombra={COLOR.tealOscuro} />
+                <StickerOg foto={foto} lado={230} giro={COLLAGE[i].giro} iso={iso} sombra={COLOR.tealOscuro} />
               </div>
             ))}
           </div>

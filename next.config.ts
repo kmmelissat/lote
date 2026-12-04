@@ -5,10 +5,9 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   // El comprobante viaja en la acción (una captura comprimida pesa de 0.3 a 1.5 MB); el límite por defecto es 1 MB.
   experimental: { serverActions: { bodySizeLimit: "3mb" } },
-  // Las imágenes de vista previa leen sus fuentes y el gorila del disco: que viajen con esas rutas al desplegar.
+  // Las imágenes de vista previa leen sus fuentes y el isotipo del disco: que viajen con esas rutas al desplegar.
   outputFileTracingIncludes: {
-    "/**/opengraph-image*": ["./assets/fuentes/**/*", "./public/lote-iso.svg"],
-    "/apple-icon*": ["./public/lote-iso.svg"],
+    "/**/opengraph-image*": ["./assets/fuentes/**/*", "./public/punch.svg"],
   },
   // Explorar pasó a llamarse Marketplace: los enlaces viejos (y lo que ya indexaron los buscadores) siguen funcionando
   async redirects() {

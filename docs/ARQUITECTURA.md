@@ -153,7 +153,7 @@ Todo lo demás (crear, editar, cobrar) son **Server Actions**, no rutas de API.
 - **Datos estructurados (JSON-LD)** con `src/lib/jsonld.tsx`: la landing, la ayuda (preguntas frecuentes), la vitrina (la tienda), cada producto (con precio, disponibilidad y reseñas) y el Marketplace.
 - **`sitemap.ts`:** las páginas fijas, las categorías del Marketplace y, de cada tienda con productos disponibles, su vitrina y cada producto (las variantes de un producto van una sola vez). Se recalcula cada hora.
 - **`robots.ts`:** se indexa `/`, `/c/`, `/marketplace` y `/ayuda`; el panel, el login, `/api`, `/p/` (seguimiento privado) y `/admin` no.
-- **URL canónica:** `src/lib/sitio.ts` (`https://lote-ten.vercel.app`, cambiable con `NEXT_PUBLIC_SITE_URL`).
+- **URL canónica:** `src/lib/sitio.ts` (`https://punch-pink.vercel.app`, cambiable con `NEXT_PUBLIC_SITE_URL`).
 - **Direcciones viejas** (`/explorar`, `/ganancia`, `/dinero`, `/mostrador`…) redirigen con 308 desde `next.config.ts`, para no perder lo que ya indexaron los buscadores.
 
 ## Pruebas y calidad

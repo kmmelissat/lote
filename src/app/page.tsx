@@ -5,7 +5,6 @@ import { Pie } from "@/features/landing/ui/marca/Pie";
 import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createClient } from "@/lib/supabase/server";
-import { marca } from "@/features/landing/ui/marca/textos";
 import { textos } from "@/lib/textos";
 
 export const metadata: Metadata = {
@@ -18,13 +17,13 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Datos estructurados: qué es Lote (una aplicación gratis para empezar) y sus preguntas frecuentes, para los buscadores.
+// Datos estructurados: qué es Punch (una aplicación gratis para empezar) y sus preguntas frecuentes, para los buscadores.
 const datosEstructurados = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: marca.nombre,
+      name: textos.nombre,
       description: textos.landing.descripcion,
       url: urlSitio,
       applicationCategory: "BusinessApplication",

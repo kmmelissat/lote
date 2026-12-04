@@ -1,7 +1,7 @@
 import { agruparParaVitrina } from "@/features/catalog/agruparVitrina";
 import { colorDeMarca } from "@/features/catalog/marca";
 import { listarProductosPublicos, obtenerNegocioPublico } from "@/features/catalog/repositorio";
-import { COLOR, fotoOg, gorilaOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
+import { COLOR, fotoOg, isoOg, imagenOg, LogoOg, StickerOg, TAMANO_OG, VaciaOg } from "@/lib/og";
 import { urlSitio } from "@/lib/sitio";
 import { createPublicClient } from "@/lib/supabase/publico";
 import { textos } from "@/lib/textos";
@@ -28,12 +28,12 @@ const SOLA = { left: 70, top: 40, giro: -4, lado: 380 };
 export default async function Imagen({ params }: { params: Promise<{ negocio: string }> }) {
   const { negocio: slug } = await params;
   const supabase = createPublicClient();
-  const [negocio, lista, gorila] = await Promise.all([
+  const [negocio, lista, iso] = await Promise.all([
     obtenerNegocioPublico(supabase, slug),
     listarProductosPublicos(supabase, slug).catch(() => []),
-    gorilaOg(),
+    isoOg(),
   ]);
-  if (!negocio) return imagenOg(<VaciaOg gorila={gorila} />);
+  if (!negocio) return imagenOg(<VaciaOg iso={iso} />);
 
   // Una foto por producto (no tres colores de la misma funda), primero lo que tiene unidades
   const productos = agruparParaVitrina(lista);
@@ -90,7 +90,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
           )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <LogoOg gorila={gorila} escala={0.9} />
+          <LogoOg iso={iso} escala={0.9} />
           <span style={{ fontSize: 22, color: COLOR.texto2, whiteSpace: "nowrap" }}>{`${dominio}/c/${slug}`}</span>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default async function Imagen({ params }: { params: Promise<{ negocio: st
             const lugar = fotos.length === 1 ? SOLA : COLLAGE[i];
             return (
               <div key={i} style={{ display: "flex", position: "absolute", left: lugar.left, top: lugar.top }}>
-                <StickerOg foto={foto} lado={lugar.lado} giro={lugar.giro} gorila={gorila} sombra={i === 1 || fotos.length === 1 ? COLOR.rosa : COLOR.tealOscuro} />
+                <StickerOg foto={foto} lado={lugar.lado} giro={lugar.giro} iso={iso} sombra={i === 1 || fotos.length === 1 ? COLOR.rosa : COLOR.tealOscuro} />
               </div>
             );
           })}

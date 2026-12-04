@@ -1,8 +1,9 @@
 export const landing = {
-  titulo: "Lote · Tu tienda en línea y tus cuentas claras",
+  titulo: "Punch · Tu tienda en línea y tus cuentas claras",
   descripcion:
     "Para quienes venden por redes sociales: una tienda en línea con tu enlace, donde te compran, y tus cuentas claras con inventario, pedidos, cobros, ganancia y balance.",
   palabrasClave: [
+    "Punch",
     "gestión de negocio por redes sociales",
     "inventario para emprendedoras",
     "controlar inventario Instagram",
@@ -87,14 +88,14 @@ export const landing = {
     pasos: [
       {
         titulo: "Subí tus productos con una foto",
-        texto: "Mandá la foto y una línea. Lote arma la ficha con nombre, precio, costo y estado. El costo lo podés poner después.",
+        texto: "Mandá la foto y una línea. Punch arma la ficha con nombre, precio, costo y estado. El costo lo podés poner después.",
         chat: "chaqueta negra M, 25, me costó 10",
         ficha: { nombre: "Chaqueta negra M", precio: "$25.00", costo: "Costo $10.00" },
       },
       {
         titulo: "Abrí tu tienda en línea",
         texto: "Un enlace con tu logo y tu color, siempre al día. Según lo que elijás, tus clientes compran, apartan o solo te escriben.",
-        enlace: "lote-ten.vercel.app/c/koa",
+        enlace: "punch-pink.vercel.app/c/koa",
         boton: "Comprar",
       },
       {
@@ -118,7 +119,7 @@ export const landing = {
     },
     estado: {
       titulo: "Un estado por pieza",
-      texto: "Disponible, apartada o vendida. Si alguien intenta apartar algo que ya no está, Lote te avisa para quién es.",
+      texto: "Disponible, apartada o vendida. Si alguien intenta apartar algo que ya no está, Punch te avisa para quién es.",
       aviso: "Ya está apartada para @ana",
       contadores: [
         ["12", "Disponibles"],
@@ -138,7 +139,7 @@ export const landing = {
     },
     balance: {
       titulo: "Dónde está tu dinero",
-      texto: "Efectivo, cuenta, lo que te deben, tu inventario y lo que debés. Lote lo suma y te dice cuánto vale tu negocio hoy.",
+      texto: "Efectivo, cuenta, lo que te deben, tu inventario y lo que debés. Punch lo suma y te dice cuánto vale tu negocio hoy.",
       filas: [
         ["Efectivo", "$420"],
         ["Por cobrar", "$85"],
@@ -171,7 +172,7 @@ export const landing = {
     },
     foto: {
       titulo: "Una foto y listo",
-      texto: "Sacá la foto del producto y Lotito llena el nombre, la categoría, la marca y la descripción. Vos confirmás o corregís.",
+      texto: "Sacá la foto del producto y Punch llena el nombre, la categoría, la marca y la descripción. Vos confirmás o corregís.",
       campos: ["Chaqueta negra M", "Ropa", "Descripción lista"],
     },
     mostrador: {
@@ -224,13 +225,13 @@ export const landing = {
         titulo: "Números sin inventos",
         texto: "El dinero lo calcula el programa con reglas fijas. Vos confirmás lo delicado.",
         cita: "Tranquila, yo llevo la cuenta.",
-        quien: "Lote",
+        quien: "Punch",
       },
     ],
   },
   precios: {
     titulo: "Gratis durante la beta",
-    intro: "Hoy todo Lote es gratis. Estos son los planes y los precios de lanzamiento que vienen.",
+    intro: "Hoy todo Punch es gratis. Estos son los planes y los precios de lanzamiento que vienen.",
     etiquetaPeriodo: "Elegí cómo pagar",
     mensual: "Mensual",
     anual: "Anual",
@@ -257,7 +258,7 @@ export const landing = {
       lista: [
         { icono: "tienda", texto: "Tu vitrina en línea con tu enlace" },
         { icono: "carrito", texto: "Tu lugar en el Marketplace" },
-        { icono: "chat", texto: "Lotito: 30 acciones al mes" },
+        { icono: "chat", texto: "Punch: 30 acciones al mes" },
       ],
     },
     emprendedor: {
@@ -274,7 +275,7 @@ export const landing = {
         { icono: "moneda", texto: "Costos reales de cada producto" },
         { icono: "ganancia", texto: "Ganancia por producto" },
         { icono: "balanza", texto: "Balance general" },
-        { icono: "chat", texto: "Lotito completo: 300 acciones al mes" },
+        { icono: "chat", texto: "Punch completo: 300 acciones al mes" },
         { icono: "campana", texto: "Avisos por WhatsApp" },
         { icono: "estrella", texto: "Ofertas y promociones" },
         { icono: "hoja", texto: "Exportar tus datos" },
@@ -294,7 +295,7 @@ export const landing = {
       ],
       incluye: "Todo lo de Emprendedor, y además:",
       lista: [
-        { icono: "chat", texto: "Lotito: 1,000 acciones al mes" },
+        { icono: "chat", texto: "Punch: 1,000 acciones al mes" },
         { icono: "clientes", texto: "Equipo y roles" },
         { icono: "tarjeta", texto: "Varias cuentas y tarjetas" },
         { icono: "efectivo", texto: "Caja" },
@@ -313,7 +314,7 @@ export const landing = {
     items: [
       {
         p: "¿Tengo que dejar mis redes?",
-        r: "No. Seguís vendiendo por Instagram, Facebook, WhatsApp o en persona. Lote es donde llevás el control, y tu tienda en línea es el enlace que ponés en tu perfil para que te compren.",
+        r: "No. Seguís vendiendo por Instagram, Facebook, WhatsApp o en persona. Punch es donde llevás el control, y tu tienda en línea es el enlace que ponés en tu perfil para que te compren.",
       },
       {
         p: "¿Puedo mostrar mi catálogo sin vender en línea?",
@@ -321,7 +322,7 @@ export const landing = {
       },
       {
         p: "¿Necesito saber de contabilidad?",
-        r: "No. Lote habla en palabras de todos los días: lo que tenés, lo que te deben y lo que debés. Escribís tu saldo inicial una vez y después se actualiza solo.",
+        r: "No. Punch habla en palabras de todos los días: lo que tenés, lo que te deben y lo que debés. Escribís tu saldo inicial una vez y después se actualiza solo.",
       },
       {
         p: "¿Funciona desde el celular?",
@@ -329,7 +330,7 @@ export const landing = {
       },
       {
         p: "¿Y si no sé cuánto me costó algo?",
-        r: "Lo dejás vacío. Lote marca la ganancia como estimada y te lo pregunta después, sin frenarte.",
+        r: "Lo dejás vacío. Punch marca la ganancia como estimada y te lo pregunta después, sin frenarte.",
       },
       {
         p: "¿La IA calcula mi dinero?",
