@@ -129,7 +129,7 @@ function Recorte({ de }: { de: ClaveBloque }) {
   }
   if (de === "descubrir") {
     return (
-      <figure className="mt-auto rotate-1 bg-white p-3 shadow-[3px_3px_0_0_rgba(0,56,68,0.25)]">
+      <figure className="mt-auto rotate-1 bg-white p-3 shadow-[3px_3px_0_0_rgba(41,41,41,0.25)]">
         <blockquote className="text-sm font-semibold leading-snug">«{f.descubrir.cita}»</blockquote>
         <figcaption className="mt-1 text-xs font-bold">{f.descubrir.quien}</figcaption>
       </figure>

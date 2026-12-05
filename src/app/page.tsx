@@ -63,19 +63,19 @@ export default async function Landing() {
         <M.Hero conSesion={conSesion} />
         <M.Cinta />
         <M.Problema />
-        <M.Ola de="var(--color-rosa-palido, #fdeaf1)" a="var(--color-celeste-palido, #e2f4fc)" />
+        <M.Ola de="var(--color-rosa-palido, #f0f0f0)" a="var(--color-celeste-palido, #f0f0f0)" />
         <M.Pasos />
-        <M.Ola de="var(--color-celeste-palido, #e2f4fc)" a="white" />
+        <M.Ola de="var(--color-celeste-palido, #f0f0f0)" a="white" />
         <M.Funciones />
-        <M.Ola de="white" a="var(--color-mango, #ff9a2e)" />
+        <M.Ola de="white" a="var(--color-mango, #acacac)" />
         <M.Buscar />
-        <M.Ola de="var(--color-mango, #ff9a2e)" a="var(--color-crema, #fff7e8)" />
+        <M.Ola de="var(--color-mango, #acacac)" a="var(--color-crema, #f8f8f8)" />
         <M.Principios />
-        <M.Ola de="var(--color-crema, #fff7e8)" a="var(--color-limon, #ffe27a)" />
+        <M.Ola de="var(--color-crema, #f8f8f8)" a="var(--color-limon, #dfdfdf)" />
         <M.Precios conSesion={conSesion} />
-        <M.Ola de="var(--color-limon, #ffe27a)" a="var(--color-celeste-palido, #e2f4fc)" />
+        <M.Ola de="var(--color-limon, #dfdfdf)" a="var(--color-celeste-palido, #f0f0f0)" />
         <M.Preguntas />
-        <M.Ola de="var(--color-celeste-palido, #e2f4fc)" a="var(--color-teal-oscuro, #003844)" />
+        <M.Ola de="var(--color-celeste-palido, #f0f0f0)" a="var(--color-teal-oscuro, #292929)" />
         <M.Cierre conSesion={conSesion} />
       </main>
       <Pie />

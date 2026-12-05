@@ -25,16 +25,16 @@ export async function imagenOg(contenido: ReactElement): Promise<Response> {
 }
 
 export const COLOR = {
-  tealOscuro: "#003844",
-  teal: "#006c67",
-  crema: "#fff7e8",
-  limon: "#ffe27a",
-  rosa: "#f194b4",
-  rosaPalido: "#fdeaf1",
-  celeste: "#8fd6f4",
-  mango: "#ff9a2e",
+  tealOscuro: "#292929",
+  teal: "#4b4b4b",
+  crema: "#f8f8f8",
+  limon: "#dfdfdf",
+  rosa: "#b3b3b3",
+  rosaPalido: "#f0f0f0",
+  celeste: "#c4c4c4",
+  mango: "#acacac",
   blanco: "#ffffff",
-  texto2: "#4a6b73",
+  texto2: "#626262",
 };
 
 const fuente = (archivo: string) => readFile(join(process.cwd(), "assets/fuentes", archivo));

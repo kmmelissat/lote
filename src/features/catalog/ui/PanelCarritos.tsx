@@ -70,7 +70,7 @@ export function PanelCarritos() {
         aria-labelledby={`${idPanel}-titulo`}
         onClose={() => setAbierto(false)}
         onClick={(ev) => ev.target === ev.currentTarget && setAbierto(false)}
-        className="m-0 max-h-[70vh] w-[400px] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[20px] border-2 border-teal-oscuro bg-white p-0 text-texto shadow-[0_12px_32px_-12px_rgba(0,56,68,0.35)] backdrop:bg-teal-oscuro/30 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:max-h-[85dvh] max-md:w-full max-md:max-w-none max-md:rounded-b-none md:fixed md:left-auto md:right-[max(0.5rem,calc((100vw-80rem)/2+1rem))] md:top-20"
+        className="m-0 max-h-[70vh] w-[400px] max-w-[calc(100vw-1rem)] overflow-hidden rounded-[20px] border-2 border-teal-oscuro bg-white p-0 text-texto shadow-[0_12px_32px_-12px_rgba(41,41,41,0.35)] backdrop:bg-teal-oscuro/30 max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:top-auto max-md:max-h-[85dvh] max-md:w-full max-md:max-w-none max-md:rounded-b-none md:fixed md:left-auto md:right-[max(0.5rem,calc((100vw-80rem)/2+1rem))] md:top-20"
       >
         {abierto && <Contenido idTitulo={`${idPanel}-titulo`} unidades={unidades} cerrar={() => setAbierto(false)} carritos={carritos} reintentar={reintentar} />}
       </dialog>

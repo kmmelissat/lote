@@ -20,7 +20,7 @@ export function SobreExplorar({ rubro, rubros }: { rubro?: Rubro; rubros: Rubro[
     { nombre: t.redes.x, href: `https://x.com/intent/post?text=${encodeURIComponent(t.mensajeCompartir)}&url=${encodeURIComponent(url)}` },
   ];
   const [primero, ...resto] = [...(rubro ? [t.categoria(rubro.nombre)] : []), ...t.parrafos];
-  const parrafo = "max-w-[760px] text-[15px] leading-[1.6] text-[#35525a]";
+  const parrafo = "max-w-[760px] text-[15px] leading-[1.6] text-[#4a4a4a]";
 
   return (
     <section aria-labelledby="sobre-explorar" className="mt-8 flex flex-col gap-6 border-t border-borde pt-8">

@@ -14,7 +14,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 // escapan del recorte y le suman altura a la página entera (la ventana se desplaza y queda un hueco abajo).
 export default function PanelLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="relative min-h-dvh bg-[#eef7fb] md:flex md:h-dvh md:overflow-hidden">
+    <div className="relative min-h-dvh bg-[#f5f5f5] md:flex md:h-dvh md:overflow-hidden">
       <a
         href="#contenido"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-20 focus:rounded-xl focus:bg-teal focus:px-4 focus:py-3 focus:text-white"

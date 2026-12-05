@@ -25,7 +25,7 @@ export function Sello({ texto, className = "", color = "var(--color-mango)", cla
 /** El borde ondulado entre secciones: una ola suave que se corre despacito. */
 export function Ola({ de, a }: { de: string; a: string }) {
   return (
-    <div aria-hidden="true" className="overflow-hidden" style={{ backgroundColor: a }}>
+    <div data-marca aria-hidden="true" className="overflow-hidden" style={{ backgroundColor: a }}>
       <svg viewBox="0 0 2880 120" preserveAspectRatio="none" className="block h-16 w-[200%] max-w-none motion-safe:animate-ola md:h-28">
         <path
           fill={de}
@@ -38,7 +38,7 @@ export function Ola({ de, a }: { de: string; a: string }) {
 
 export function Sticker({ src, className }: { src: string; className?: string }) {
   return (
-    <span className={`pointer-events-none absolute ${className ?? ""}`}>
+    <span data-marca className={`pointer-events-none absolute ${className ?? ""}`}>
       <Mini src={src} className="aspect-square w-full" />
     </span>
   );

@@ -7,6 +7,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { urlSitio } from "@/lib/sitio";
 import { textos } from "@/lib/textos";
 import "./globals.css";
+import "./prototipo.css";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#003844",
+  themeColor: "#171717",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

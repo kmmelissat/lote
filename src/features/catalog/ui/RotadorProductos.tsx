@@ -26,7 +26,7 @@ export function RotadorGrande({ items }: { items: ItemRotador[] }) {
     <div aria-hidden="true" className="absolute inset-y-4 right-4 w-[44%] md:inset-y-5 md:right-5 md:w-[42%]">
       {items.map((p, k) => (
         <div key={p.foto} className={`absolute inset-0 transition-all duration-700 ${k === i ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}>
-          <div className="relative h-full overflow-hidden rounded-3xl bg-white shadow-[0_14px_30px_-12px_rgba(0,56,68,0.45)]">
+          <div className="relative h-full overflow-hidden rounded-3xl bg-white shadow-[0_14px_30px_-12px_rgba(41,41,41,0.45)]">
             <Image src={urlFoto(p.foto)} alt="" fill sizes="320px" className="object-cover" priority={k === 0} />
             {p.descuento ? (
               <span className="absolute left-3 top-3 rounded-full bg-rosa px-3 py-1 font-logo text-sm font-extrabold text-teal-oscuro">−{p.descuento}%</span>
@@ -62,7 +62,7 @@ export function RotadorMini({ items }: { items: ItemRotador[] }) {
         {lista.map((p, k) => (
           <span
             key={p.foto}
-            className={`relative size-[52px] overflow-hidden rounded-full bg-white ring-2 ring-rosa-palido transition-all duration-500 ${k === i ? "z-10 size-[68px] -translate-y-1 shadow-[0_8px_16px_-6px_rgba(0,56,68,0.45)]" : "opacity-80"}`}
+            className={`relative size-[52px] overflow-hidden rounded-full bg-white ring-2 ring-rosa-palido transition-all duration-500 ${k === i ? "z-10 size-[68px] -translate-y-1 shadow-[0_8px_16px_-6px_rgba(41,41,41,0.45)]" : "opacity-80"}`}
           >
             <Image src={urlFoto(p.foto)} alt="" fill sizes="68px" className="object-cover" />
           </span>

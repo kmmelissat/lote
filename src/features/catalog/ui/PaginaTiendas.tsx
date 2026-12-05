@@ -12,7 +12,7 @@ const t = textos.explorar.tiendasPagina;
 const foco = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-oscuro";
 const chip = (activo: boolean) =>
   `inline-flex h-11 items-center rounded-full border px-4 md:h-9 text-sm font-bold text-teal-oscuro transition-colors ${foco} ${
-    activo ? "border-2 border-teal-oscuro bg-limon" : "border-[#b9c7c9] bg-white hover:bg-teal-fondo/50"
+    activo ? "border-2 border-teal-oscuro bg-limon" : "border-[#c3c3c3] bg-white hover:bg-teal-fondo/50"
   }`;
 
 /** Los rubros en los que una tienda vende (según las categorías de sus productos). */
@@ -45,7 +45,7 @@ export async function PaginaTiendas({ searchParams }: Pick<PageProps<"/marketpla
 
   return (
     <div className="flex flex-col gap-6">
-      <nav aria-label={t.migas} className="text-[13px] text-[#35525a]">
+      <nav aria-label={t.migas} className="text-[13px] text-[#4a4a4a]">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <Link href="/marketplace" className={`inline-flex min-h-11 items-center rounded hover:underline ${foco}`}>
@@ -120,7 +120,7 @@ export async function PaginaTiendas({ searchParams }: Pick<PageProps<"/marketpla
         <h2 id="como-funcionan" className="font-logo text-xl font-bold leading-tight">
           {t.seoTitulo}
         </h2>
-        <p className="max-w-[760px] text-[15px] leading-[1.6] text-[#35525a]">{t.seoTexto}</p>
+        <p className="max-w-[760px] text-[15px] leading-[1.6] text-[#4a4a4a]">{t.seoTexto}</p>
         <h3 className="mt-2 text-base font-bold">{t.seoCategorias}</h3>
         <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
           {rubros.map((r) => (

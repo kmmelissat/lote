@@ -38,7 +38,7 @@ export function Problema() {
               </span>
               <h3 className="mt-6 text-[24px] font-extrabold leading-tight text-teal-oscuro">{i.titulo}</h3>
               <p className="text-[17px] leading-relaxed text-teal-oscuro/85">{i.texto}</p>
-              <figure className={`mt-auto p-4 shadow-[4px_4px_0_0_rgba(0,56,68,0.25)] ${NOTAS[n]}`}>
+              <figure className={`mt-auto p-4 shadow-[4px_4px_0_0_rgba(41,41,41,0.25)] ${NOTAS[n]}`}>
                 <blockquote className="text-[17px] font-semibold leading-snug">«{i.cita}»</blockquote>
                 <figcaption className="mt-2 text-sm font-bold">{i.quien}</figcaption>
               </figure>

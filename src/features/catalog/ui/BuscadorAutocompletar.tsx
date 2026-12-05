@@ -258,7 +258,7 @@ function Buscador({ inicial }: { inicial: string }) {
 
         <div
           hidden={!hayPanel}
-          className="z-20 mt-2 max-h-[70vh] overflow-y-auto overscroll-contain rounded-[20px] border-2 border-teal-oscuro bg-white p-2 shadow-[0_12px_32px_-8px_rgba(10,60,64,0.28)] md:absolute md:inset-x-0 md:top-full"
+          className="z-20 mt-2 max-h-[70vh] overflow-y-auto overscroll-contain rounded-[20px] border-2 border-teal-oscuro bg-white p-2 shadow-[0_12px_32px_-8px_rgba(46,46,46,0.28)] md:absolute md:inset-x-0 md:top-full"
         >
           <p className="sr-only" aria-live="polite">
             {hayPanel && buscando && !cargando ? b.anuncio(cuenta) : ""}

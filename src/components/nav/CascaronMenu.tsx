@@ -6,7 +6,7 @@ export type Plataforma = "escritorio" | "movil";
 // contenido (nada flota), y se puede recoger a solo íconos; en el celular es un cajón.
 const PIEL: Record<Plataforma, string> = {
   escritorio: "bg-transparent",
-  movil: "h-full w-[min(23rem,90vw)] rounded-r-[32px] border border-l-0 border-linea bg-[#eef7fb]",
+  movil: "h-full w-[min(23rem,90vw)] rounded-r-[32px] border border-l-0 border-linea bg-[#f5f5f5]",
 };
 
 /** El botón de tu perfil: un sticker blanco con contorno. */

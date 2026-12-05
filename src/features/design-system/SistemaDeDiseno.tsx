@@ -14,56 +14,56 @@ const ESCALAS = [
     nombre: "Celeste",
     rol: "Secundario",
     uso: "Segundo color de la marca: botones secundarios, fondos y selección. El 300 es el celeste del iso.",
-    tonos: ["#f1f8fb", "#dff2fa", "#c0eaf9", "#99e1f8", "#43d2fa", "#18b7e0", "#1695b8", "#1a7490", "#1d5568", "#173a48"],
+    tonos: ["#f6f6f6", "#ededed", "#dfdfdf", "#cecece", "#acacac", "#8c8c8c", "#737373", "#5c5c5c", "#464646", "#313131"],
   },
   {
     id: "teal",
     nombre: "Teal",
     rol: "Principal",
     uso: "El color principal: acción y lo prendido (700). El 900 es el teal oscuro del iso y se queda para el texto.",
-    tonos: ["#e9fbfa", "#c7faf9", "#a5f1f3", "#96e2e6", "#81ccd3", "#68b2bb", "#49939d", "#287480", "#1c5560", "#013c47"],
+    tonos: ["#f6f6f6", "#ebebeb", "#dbdbdb", "#cccccc", "#b6b6b6", "#9d9d9d", "#7e7e7e", "#5f5f5f", "#454545", "#2c2c2c"],
   },
   {
     id: "rosa",
     nombre: "Rosa",
     rol: "Acento",
     uso: "Detalles y momentos especiales. El 300 es el rosa del iso.",
-    tonos: ["#fbf5f7", "#f9e6ec", "#f7c7d7", "#f29ebb", "#f37eaa", "#db6995", "#bd4e7b", "#9f3261", "#7e1c49", "#591734"],
+    tonos: ["#f7f7f7", "#ececec", "#d7d7d7", "#bababa", "#a6a6a6", "#909090", "#747474", "#585858", "#3e3e3e", "#2e2e2e"],
   },
   {
     id: "lila",
     nombre: "Lila",
     rol: "Acento",
     uso: "Para variar sin competir con el rosa. Nuevo.",
-    tonos: ["#f7f6fb", "#ece8f9", "#d6cdf6", "#b9a6f2", "#ac8ff9", "#9979e6", "#805ec9", "#6845ad", "#512a92", "#3b1c6f"],
+    tonos: ["#f7f7f7", "#ebebeb", "#d4d4d4", "#b4b4b4", "#a4a4a4", "#8f8f8f", "#747474", "#5b5b5b", "#424242", "#2f2f2f"],
   },
   {
     id: "amarillo",
     nombre: "Amarillo",
     rol: "Acento",
     uso: "Avisos y lo que pide un vistazo. Nuevo.",
-    tonos: ["#fbf7ea", "#faefd0", "#fae5a9", "#ffd966", "#eac23d", "#cea60a", "#a8870d", "#826a19", "#5e4d1a", "#403514"],
+    tonos: ["#f7f7f7", "#efefef", "#e4e4e4", "#d7d7d7", "#bfbfbf", "#a0a0a0", "#838383", "#686868", "#4c4c4c", "#353535"],
   },
   {
     id: "verde",
     nombre: "Verde",
     rol: "Éxito",
     uso: "Lo que salió bien: avisos de éxito, confirmaciones y estados positivos (pagado, entregado).",
-    tonos: ["#f0faf3", "#dcf4e3", "#b9e8c8", "#8ad6a3", "#56bf7c", "#33a35e", "#26844b", "#206a3e", "#1b5433", "#143c25"],
+    tonos: ["#f6f6f6", "#ebebeb", "#d6d6d6", "#b9b9b9", "#989898", "#7a7a7a", "#616161", "#4f4f4f", "#3f3f3f", "#2d2d2d"],
   },
   {
     id: "rojo",
     nombre: "Rojo",
     rol: "Error",
     uso: "Errores y acciones que no se deshacen: avisos de error, campos inválidos y el botón de borrar.",
-    tonos: ["#fdf3f2", "#fce2df", "#f9c5c0", "#f4a098", "#ec7569", "#de4d3f", "#c13124", "#9f271c", "#7e211a", "#5a1812"],
+    tonos: ["#f6f6f6", "#e9e9e9", "#d4d4d4", "#b8b8b8", "#979797", "#777777", "#5b5b5b", "#4a4a4a", "#3c3c3c", "#2b2b2b"],
   },
 ] as const;
 
 /** Si el texto va en blanco o en teal oscuro sobre un tono, según su luminosidad. */
 function textoSobre(hex: string) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#173a48" : "#ffffff";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.3 ? "#313131" : "#ffffff";
 }
 
 function EscalaDeColor({ nombre, rol, uso, tonos }: { nombre: string; rol: string; uso: string; tonos: readonly string[] }) {
@@ -90,10 +90,10 @@ function EscalaDeColor({ nombre, rol, uso, tonos }: { nombre: string; rol: strin
 /** Las escalas como variables (--celeste-300, --teal-900…) para usarlas en las clases. */
 const VARIABLES = {
   /** Neutros con un toque de teal: los fondos y bordes suaves. El color se reserva para los pops. */
-  "--gris-50": "#f7f9f9",
-  "--gris-100": "#eef2f2",
+  "--gris-50": "#f8f8f8",
+  "--gris-100": "#f1f1f1",
   /** El borde fino de shadcn: visible, de 1 px. */
-  "--linea": "#e1e8e8",
+  "--linea": "#e6e6e6",
   ...Object.fromEntries(ESCALAS.flatMap((e) => e.tonos.map((hex, i) => [`--${e.id}-${PASOS[i]}`, hex]))),
 } as CSSProperties;
 
@@ -232,7 +232,7 @@ function Casilla({ nombre, defaultChecked, disabled, children }: { nombre: strin
       <input type="checkbox" name={nombre} defaultChecked={defaultChecked} disabled={disabled} className="peer sr-only" />
       <span
         aria-hidden="true"
-        className={`flex size-6 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_0_0_1.5px_#81ccd3] bg-white text-white transition-colors peer-checked:bg-(--teal-700) [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100 ${FOCO}`}
+        className={`flex size-6 shrink-0 items-center justify-center rounded-xl shadow-[inset_0_0_0_1.5px_#b6b6b6] bg-white text-white transition-colors peer-checked:bg-(--teal-700) [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100 ${FOCO}`}
       >
         <Icon nombre="check" className="size-4" />
       </span>
@@ -247,7 +247,7 @@ function Opcion({ grupo, valor, defaultChecked, disabled, children }: { grupo: s
       <input type="radio" name={grupo} value={valor} defaultChecked={defaultChecked} disabled={disabled} className="peer sr-only" />
       <span
         aria-hidden="true"
-        className={`flex size-6 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#81ccd3] bg-white transition-colors peer-checked:bg-(--teal-700) [&>span]:scale-0 peer-checked:[&>span]:scale-100 ${FOCO}`}
+        className={`flex size-6 shrink-0 items-center justify-center rounded-full shadow-[inset_0_0_0_1.5px_#b6b6b6] bg-white transition-colors peer-checked:bg-(--teal-700) [&>span]:scale-0 peer-checked:[&>span]:scale-100 ${FOCO}`}
       >
         <span className="size-2.5 rounded-full bg-white transition-transform" />
       </span>
@@ -262,7 +262,7 @@ function Interruptor({ nombre, defaultChecked, disabled, children }: { nombre: s
       <input type="checkbox" role="switch" name={nombre} defaultChecked={defaultChecked} disabled={disabled} className="peer sr-only" />
       <span
         aria-hidden="true"
-        className={`relative h-7 w-12 shrink-0 rounded-full shadow-[inset_0_0_0_1.5px_#81ccd3] bg-(--gris-100) transition-colors peer-checked:bg-(--teal-700) peer-checked:[&>span]:translate-x-5 peer-checked:[&>span]:bg-white ${FOCO}`}
+        className={`relative h-7 w-12 shrink-0 rounded-full shadow-[inset_0_0_0_1.5px_#b6b6b6] bg-(--gris-100) transition-colors peer-checked:bg-(--teal-700) peer-checked:[&>span]:translate-x-5 peer-checked:[&>span]:bg-white ${FOCO}`}
       >
         <span className="absolute left-0.5 top-0.5 size-5 rounded-full bg-(--teal-600) transition-all" />
       </span>
@@ -724,7 +724,7 @@ export function SistemaDeDiseno() {
 
       <Seccion id="sidebar" titulo="Barra lateral" texto="El menú de la app en escritorio, fondo blanco, íconos de línea y una sola fila activa en celeste. Los grupos se pueden plegar y la cuenta vive abajo.">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[auto_1fr]">
-          <aside aria-label="Menú de ejemplo" className="flex w-full flex-col gap-4 rounded-2xl border border-(--gris-100) bg-white p-3 shadow-[0_1px_2px_rgba(1,60,71,0.05),0_6px_20px_-10px_rgba(1,60,71,0.14)] md:w-64">
+          <aside aria-label="Menú de ejemplo" className="flex w-full flex-col gap-4 rounded-2xl border border-(--gris-100) bg-white p-3 shadow-[0_1px_2px_rgba(44,44,44,0.05),0_6px_20px_-10px_rgba(44,44,44,0.14)] md:w-64">
             <button type="button" className="flex items-center gap-2.5 rounded-2xl p-2 text-left transition-colors hover:bg-(--gris-50)">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/punch.svg" alt="" className="size-9" />

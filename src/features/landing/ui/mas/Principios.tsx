@@ -31,7 +31,7 @@ export function Principios() {
               <span className="text-[56px] font-extrabold leading-none tracking-tighter text-teal-oscuro/25">{String(n + 1).padStart(2, "0")}</span>
               <h3 className="-mt-2 text-[26px] font-extrabold leading-tight text-teal-oscuro">{i.titulo}</h3>
               <p className="text-[17px] leading-relaxed text-teal-oscuro/85">{i.texto}</p>
-              <figure className={`mt-auto p-4 shadow-[4px_4px_0_0_rgba(0,56,68,0.25)] ${n % 2 ? "rotate-2" : "-rotate-2"} ${PRINCIPIO[n].nota}`}>
+              <figure className={`mt-auto p-4 shadow-[4px_4px_0_0_rgba(41,41,41,0.25)] ${n % 2 ? "rotate-2" : "-rotate-2"} ${PRINCIPIO[n].nota}`}>
                 <blockquote className="text-[16px] font-semibold leading-snug">«{i.cita}»</blockquote>
                 <figcaption className="mt-2 text-sm font-bold">{i.quien}</figcaption>
               </figure>

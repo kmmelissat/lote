@@ -14,7 +14,7 @@ type Punto = { etiqueta: string; desde: string; vendido: number; gastos: number;
 
 const LINEAS = [
   { clave: "vendido" as const, color: "var(--color-rosa)", etiqueta: t.flujoVendido },
-  { clave: "gastos" as const, color: "#e3a600", etiqueta: t.flujoGastos },
+  { clave: "gastos" as const, color: "#a5a5a5", etiqueta: t.flujoGastos },
   { clave: "ganancia" as const, color: "var(--color-teal)", etiqueta: t.flujoGanancia },
 ];
 
@@ -56,7 +56,7 @@ export function GraficoSemanas({ semanas }: { semanas: SemanaResumen[] }) {
   const pedidos = semanas.reduce((suma, s) => suma + s.resumen.pedidos, 0);
   const totales: { etiqueta: string; valor: string; color?: string }[] = [
     { etiqueta: t.flujoVendido, valor: formatearDolares(vendido), color: "bg-rosa" },
-    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-[#e3a600]" },
+    { etiqueta: t.flujoGastos, valor: formatearDolares(gastos), color: "bg-[#a5a5a5]" },
     { etiqueta: t.flujoGanancia, valor: formatearDolares(ganancia), color: "bg-teal" },
     { etiqueta: t.flujoPedidos, valor: String(pedidos) },
   ];

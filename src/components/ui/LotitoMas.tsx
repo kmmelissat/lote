@@ -7,7 +7,7 @@ export type PoseLotito = "asoma" | "saluda" | "thumbsup" | "calculadora" | "celu
 export function LotitoMas({ nombre, className = "w-24" }: { nombre: PoseLotito; className?: string }) {
   const [ancho, alto] = MONITOS[nombre];
   return (
-    <span aria-hidden="true" className={`block ${className}`} style={{ aspectRatio: `${ancho} / ${alto}` }}>
+    <span data-marca aria-hidden="true" className={`block ${className}`} style={{ aspectRatio: `${ancho} / ${alto}` }}>
       <Image
         src={`/landing/lotito-${nombre}.webp`}
         alt=""

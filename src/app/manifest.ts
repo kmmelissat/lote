@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: textos.descripcion,
     start_url: "/inicio",
     display: "standalone",
-    background_color: "#eef7fb",
-    theme_color: "#003844",
+    background_color: "#fafafa",
+    theme_color: "#171717",
     lang: "es",
     icons: [
       { src: "/punch-icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

@@ -27,7 +27,7 @@ const t = textos.explorar;
 
 const chipRapido = (activo: boolean) =>
   `inline-flex h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 md:h-9 text-sm font-bold text-teal-oscuro transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-oscuro ${
-    activo ? "border-teal-oscuro bg-limon" : "border-[#b9c7c9] bg-white hover:bg-teal-fondo/50"
+    activo ? "border-teal-oscuro bg-limon" : "border-[#c3c3c3] bg-white hover:bg-teal-fondo/50"
   }`;
 
 /** La barra de resultados y la grilla: productos, tiendas o el vacío. */

@@ -1,8 +1,8 @@
-const ROSA = "#f194b4";
-const CREMA = "#fff7e8";
-const TRAZO = "#003844";
-const MANGO = "#ff9a2e";
-const LIMON = "#ffe27a";
+const ROSA = "#b3b3b3";
+const CREMA = "#f8f8f8";
+const TRAZO = "#292929";
+const MANGO = "#acacac";
+const LIMON = "#dfdfdf";
 
 // Los pasos van dentro del dibujo: piernas y brazos a destiempo y el cuerpo que rebota con cada paso.
 // Con movimiento reducido, quieto.
@@ -39,7 +39,7 @@ function Pierna({ x, clase }: { x: number; clase: string }) {
 export function LotitoCamina({ className = "w-20" }: { className?: string }) {
   const linea = { stroke: TRAZO, strokeWidth: 3.5, strokeLinejoin: "round" as const };
   return (
-    <svg viewBox="0 0 120 134" className={className} aria-hidden="true">
+    <svg data-marca viewBox="0 0 120 134" className={className} aria-hidden="true">
       <style>{ESTILO}</style>
       <Pierna x={50} clase="lc-b" />
       <g className="lc-arriba">

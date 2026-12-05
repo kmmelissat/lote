@@ -1,0 +1,113 @@
+/* Modo prototipo: Punch todavía sin branding, solo blanco, negro y gris, en todas las páginas.
+   Para devolver la marca, quitar el import de este archivo en layout.tsx. */
+html:root,
+html:root [data-app="panel"],
+/* Las tiendas que eligieron color lo ponen en `style`; acá se ignora */
+html:root [style*="--color-teal"],
+html:root [style*="--color-accion"] {
+  --color-accion: #171717 !important;
+  --color-accion-texto: #ffffff !important;
+  --color-ambar: #bdbdbd !important;
+  --color-ambar-texto: #404040 !important;
+  --color-azul-fondo: #e5e5e5 !important;
+  --color-borde: #e5e5e5 !important;
+  --color-borde-control: #858585 !important;
+  --color-celeste: #d4d4d4 !important;
+  --color-celeste-palido: #f2f2f2 !important;
+  --color-chip-amarillo: #e8e8e8 !important;
+  --color-chip-celeste: #e8e8e8 !important;
+  --color-chip-lila: #e8e8e8 !important;
+  --color-chip-rojo: #e8e8e8 !important;
+  --color-chip-rosa: #e8e8e8 !important;
+  --color-chip-texto-amarillo: #262626 !important;
+  --color-chip-texto-celeste: #262626 !important;
+  --color-chip-texto-lila: #262626 !important;
+  --color-chip-texto-neutro: #262626 !important;
+  --color-chip-texto-rojo: #262626 !important;
+  --color-chip-texto-rosa: #262626 !important;
+  --color-chip-texto-verde: #262626 !important;
+  --color-chip-verde: #e8e8e8 !important;
+  --color-coral: #bdbdbd !important;
+  --color-crema: #fafafa !important;
+  --color-error: #171717 !important;
+  --color-error-fondo: #e5e5e5 !important;
+  --color-exito: #404040 !important;
+  --color-ficha-amarillo: #e8e8e8 !important;
+  --color-ficha-celeste: #e8e8e8 !important;
+  --color-ficha-lila: #e8e8e8 !important;
+  --color-ficha-rosa: #e8e8e8 !important;
+  --color-ficha-teal: #e8e8e8 !important;
+  --color-ficha-verde: #e8e8e8 !important;
+  --color-fondo: #fafafa !important;
+  --color-gris-100: #f2f2f2 !important;
+  --color-gris-50: #fafafa !important;
+  --color-gris-fondo: #e5e5e5 !important;
+  --color-lila: #bdbdbd !important;
+  --color-lima: #d4d4d4 !important;
+  --color-limon: #e5e5e5 !important;
+  --color-linea: #e5e5e5 !important;
+  --color-mango: #d4d4d4 !important;
+  --color-menta: #d4d4d4 !important;
+  --color-orange-100: #e8e8e8 !important;
+  --color-orange-800: #262626 !important;
+  --color-orquidea: #bdbdbd !important;
+  --color-perla: #e5e5e5 !important;
+  --color-pervinca: #bdbdbd !important;
+  --color-rosa: #bdbdbd !important;
+  --color-rosa-fondo: #e5e5e5 !important;
+  --color-rosa-palido: #f2f2f2 !important;
+  --color-rosa-texto: #404040 !important;
+  --color-superficie: #ffffff !important;
+  --color-teal: #404040 !important;
+  --color-teal-fondo: #e5e5e5 !important;
+  --color-teal-oscuro: #171717 !important;
+  --color-texto: #171717 !important;
+  --color-texto-2: #5c5c5c !important;
+  --color-turquesa: #d4d4d4 !important;
+}
+
+html:root [style*="--store-"] {
+  --store-accent: #171717 !important;
+  --store-button: #171717 !important;
+  --store-on-button: #ffffff !important;
+  --store-soft: #ececec !important;
+  --store-on-soft: #171717 !important;
+}
+
+/* Sin branding: fuera los monitos, el iso y los adornos */
+html:root :is([data-marca], .confeti, .estrella, .anillo, .toldo-celular),
+html:root img:is([src^="/punch"], [src*="punch_ai"], [src*="lotito"], [src^="/login/"]) {
+  display: none !important;
+}
+
+/* El nombre en la misma letra que todo, sin sombras duras ni cosas torcidas */
+html:root {
+  --font-logo: var(--font-jakarta), system-ui, sans-serif;
+  --shadow-dura: none;
+  --shadow-dura-chica: none;
+}
+html:root [class*="shadow-["][class*="_0_0_"] {
+  box-shadow: none;
+}
+html:root [class~="-rotate-1"],
+html:root [class~="-rotate-2"],
+html:root [class~="-rotate-3"],
+html:root [class~="-rotate-6"],
+html:root [class~="-rotate-12"],
+html:root [class~="-rotate-[1.5deg]"],
+html:root [class~="-rotate-[2.5deg]"],
+html:root [class~="-rotate-[4deg]"],
+html:root [class~="rotate-1"],
+html:root [class~="rotate-2"],
+html:root [class~="rotate-3"],
+html:root [class~="rotate-6"],
+html:root [class~="rotate-12"],
+html:root [class~="rotate-[1.5deg]"],
+html:root [class~="rotate-[2.5deg]"] {
+  rotate: none;
+}
+
+/* Las imágenes de ejemplo de la landing, en gris */
+html:root img:is([src*="/landing/"], [src*="%2Flanding%2F"]) {
+  filter: grayscale(1);
+}

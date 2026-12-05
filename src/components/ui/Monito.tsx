@@ -17,6 +17,7 @@ export function Monito({ nombre, className = "w-24 text-teal" }: { nombre: keyof
   const url = `url(/monitos/monito_${nombre}.svg)`;
   return (
     <span
+      data-marca
       aria-hidden="true"
       className={`block bg-current ${className}`}
       style={{

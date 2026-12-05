@@ -51,7 +51,7 @@ function historialDe(ms: Mensaje[]): Turno[] {
 }
 
 const pildoraFuerte =
-  "!border-transparent !bg-[linear-gradient(135deg,#003844,#006c67)] !text-white hover:!opacity-90";
+  "!border-transparent !bg-[linear-gradient(135deg,#292929,#4b4b4b)] !text-white hover:!opacity-90";
 const pildora =
   "min-h-10 rounded-full border border-linea bg-white/80 px-4 text-sm font-medium text-teal-oscuro backdrop-blur transition-all hover:border-teal/40 hover:bg-white hover:shadow-sm disabled:opacity-50";
 
@@ -223,7 +223,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
           )}
           <span
             aria-hidden="true"
-            className="rounded-full bg-[linear-gradient(135deg,#a5f1f3,#d6cdf6)] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-teal-oscuro"
+            className="rounded-full bg-[linear-gradient(135deg,#dbdbdb,#d4d4d4)] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-teal-oscuro"
           >
             IA
           </span>
@@ -245,7 +245,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
               <li className="flex min-h-full flex-col items-center justify-center gap-5 py-6 text-center">
                 <AvatarLotito className="size-20" />
                 <div>
-                  <h1 className="bg-[linear-gradient(90deg,#003844,#006c67_50%,#7a62e0)] bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
+                  <h1 className="bg-[linear-gradient(90deg,#292929,#006c67_50%,#787878)] bg-clip-text text-3xl font-semibold tracking-tight text-transparent md:text-4xl">
                     {t.vacioTitulo}
                   </h1>
                   <p className="mx-auto mt-2 max-w-sm text-texto-2">{t.saludoInicial}</p>
@@ -277,7 +277,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
                     />
                   )}
                   {m.texto && (
-                    <p className="whitespace-pre-line rounded-[22px] rounded-br-md bg-[linear-gradient(135deg,#003844,#006c67)] px-4 py-2.5 text-white shadow-md shadow-teal-oscuro/15">
+                    <p className="whitespace-pre-line rounded-[22px] rounded-br-md bg-[linear-gradient(135deg,#292929,#4b4b4b)] px-4 py-2.5 text-white shadow-md shadow-teal-oscuro/15">
                       {m.texto}
                     </p>
                   )}
@@ -383,7 +383,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
             <div className="px-3 pb-3 md:flex md:justify-center md:px-10 md:pb-5">
               <form
                 onSubmit={enviar}
-                className="flex w-full items-center gap-1 rounded-full border border-white bg-white/90 p-1.5 pl-2 shadow-xl shadow-[#7a62e0]/15 ring-1 ring-linea backdrop-blur transition-shadow focus-within:ring-2 focus-within:ring-[#8b7cf0]/60 md:max-w-2xl"
+                className="flex w-full items-center gap-1 rounded-full border border-white bg-white/90 p-1.5 pl-2 shadow-xl shadow-[#787878]/15 ring-1 ring-linea backdrop-blur transition-shadow focus-within:ring-2 focus-within:ring-[#8e8e8e]/60 md:max-w-2xl"
               >
                 <label className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-texto-2 hover:bg-gris-100 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal">
                   <span className="sr-only">{t.adjuntar}</span>
@@ -415,7 +415,7 @@ export function Chat({ negocioId, ruta = null, preguntaInicial }: Props) {
                   type="submit"
                   aria-label={t.enviar}
                   disabled={pendiente || subiendo || (!texto.trim() && !foto)}
-                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#006c67,#7a62e0)] text-white transition-opacity enabled:hover:opacity-90 disabled:bg-none disabled:bg-gris-100 disabled:text-texto-2"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#4b4b4b,#787878)] text-white transition-opacity enabled:hover:opacity-90 disabled:bg-none disabled:bg-gris-100 disabled:text-texto-2"
                 >
                   <Icon nombre="enviar" className="size-5" strokeWidth={2.5} />
                 </button>
@@ -450,11 +450,11 @@ function Sugerencias({
             type="button"
             disabled={pendiente || subiendo}
             onClick={() => alElegir(sg)}
-            className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-white bg-white/70 py-2 pl-3 pr-4 text-sm text-teal-oscuro ring-1 ring-linea backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-md hover:ring-[#8b7cf0]/40 disabled:opacity-50"
+            className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-white bg-white/70 py-2 pl-3 pr-4 text-sm text-teal-oscuro ring-1 ring-linea backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white hover:shadow-md hover:ring-[#8e8e8e]/40 disabled:opacity-50"
           >
             <Icon
               nombre={ICONOS[sg.modo]}
-              className="size-4 shrink-0 text-[#7a62e0]"
+              className="size-4 shrink-0 text-[#787878]"
             />
             {sg.texto}
           </button>

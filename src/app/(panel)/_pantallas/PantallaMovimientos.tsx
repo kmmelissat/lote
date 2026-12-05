@@ -294,9 +294,9 @@ export async function PantallaMovimientos({
                     href: enlace({ tipo: v, pagina: 1 }),
                     punto:
                       v === "entrada"
-                        ? "bg-[#3fb77a]"
+                        ? "bg-[#8c8c8c]"
                         : v === "salida"
-                          ? "bg-[#e0527f]"
+                          ? "bg-[#828282]"
                           : undefined,
                   }))}
                 />

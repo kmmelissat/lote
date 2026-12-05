@@ -79,7 +79,7 @@ export function Escribiendo({ etiqueta }: { etiqueta: string }) {
         <span
           key={demora}
           aria-hidden="true"
-          className="size-2 rounded-full bg-[linear-gradient(135deg,#4fd1d4,#8b7cf0)] motion-safe:animate-pulse"
+          className="size-2 rounded-full bg-[linear-gradient(135deg,#aaaaaa,#8e8e8e)] motion-safe:animate-pulse"
           style={{ animationDelay: `${demora}ms`, animationDuration: "1s" }}
         />
       ))}

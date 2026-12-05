@@ -55,7 +55,7 @@ export function FilaActivos({ f, limpiar, derecha }: { f: Filtros; limpiar: Rout
         ))}
         {rapidos.map((r) => (
           <li key={r.texto} className="shrink-0">
-            <Link {...hasta(r.tope)} className={`${base} border-[#b9c7c9] bg-white hover:bg-teal-fondo/50`}>
+            <Link {...hasta(r.tope)} className={`${base} border-[#c3c3c3] bg-white hover:bg-teal-fondo/50`}>
               {r.texto}
             </Link>
           </li>

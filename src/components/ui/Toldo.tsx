@@ -4,7 +4,7 @@ const ANCHO = 100;
 /** El toldo de feria: rayas de un color y crema, con el borde de abajo en ondas. Se estira al ancho de su contenedor; con menos `rayas`, cada una sale más ancha. */
 export function Toldo({ color = "var(--color-teal)", className = "h-9 md:h-11", rayas = RAYAS }: { color?: string; className?: string; rayas?: number }) {
   return (
-    <svg viewBox={`0 0 ${rayas * ANCHO} 64`} preserveAspectRatio="none" aria-hidden="true" className={`relative z-10 -mb-px block w-full ${className}`}>
+    <svg data-marca viewBox={`0 0 ${rayas * ANCHO} 64`} preserveAspectRatio="none" aria-hidden="true" className={`relative z-10 -mb-px block w-full ${className}`}>
       {Array.from({ length: rayas }, (_, i) => (
         <path
           key={i}

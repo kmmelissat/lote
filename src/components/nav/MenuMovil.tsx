@@ -49,7 +49,7 @@ export function EncabezadoMovil({
   abrirMas: () => void;
 }) {
   return (
-    <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sticky top-0 z-30 bg-[#eef7fb] px-3 py-2 md:hidden">
+    <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sticky top-0 z-30 bg-[#f5f5f5] px-3 py-2 md:hidden">
       <div className="flex justify-start">
         <button
           type="button"
@@ -71,8 +71,7 @@ export function EncabezadoMovil({
         aria-label={t.asistente}
         className="justify-self-end flex size-11 items-center justify-center text-teal-oscuro"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/punch-ai-icon.svg" alt="" className="size-8" />
+        <Icon nombre="chat" className="size-6" />
       </Link>
     </header>
   );

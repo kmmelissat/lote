@@ -61,17 +61,17 @@ export const FONDO_SECCION: Record<string, string> = {
 
 /** El menú de escritorio nuevo: el color del ícono de cada sección cuando está activa (los demás van en gris). */
 export const FICHA_SECCION: Record<string, string> = {
-  "/inicio": "text-[#1b9fd1]",
-  "/vender": "text-[#d19200]",
-  "/productos": "text-[#d6457f]",
-  "/pedidos": "text-[#d19200]",
-  "/clientes": "text-[#7c5cd6]",
-  "/movimientos": "text-[#1f9d55]",
-  "/balance": "text-[#1b9fd1]",
-  "/asistente": "text-[#7c5cd6]",
-  "/ajustes/tienda": "text-[#0f8a8a]",
-  "/marketplace": "text-[#1b9fd1]",
-  "/vitrina": "text-[#d6457f]",
+  "/inicio": "text-[#7d7d7d]",
+  "/vender": "text-[#949494]",
+  "/productos": "text-[#777777]",
+  "/pedidos": "text-[#949494]",
+  "/clientes": "text-[#737373]",
+  "/movimientos": "text-[#6f6f6f]",
+  "/balance": "text-[#7d7d7d]",
+  "/asistente": "text-[#737373]",
+  "/ajustes/tienda": "text-[#656565]",
+  "/marketplace": "text-[#7d7d7d]",
+  "/vitrina": "text-[#777777]",
 };
 
 /**

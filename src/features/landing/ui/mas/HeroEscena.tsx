@@ -88,7 +88,7 @@ export function HeroEscena() {
         <i className="iphone-boton left-[calc(var(--u)*-1)] top-[17%] h-[4%]" />
         <i className="iphone-boton left-[calc(var(--u)*-1)] top-[25%] h-[8%]" />
         <i className="iphone-boton left-[calc(var(--u)*-1)] top-[35%] h-[8%]" />
-        <i className="iphone-boton right-[calc(var(--u)*-1)] top-[29%] h-[13%] [background:linear-gradient(270deg,#6d7276,#c3c6c8)]" />
+        <i className="iphone-boton right-[calc(var(--u)*-1)] top-[29%] h-[13%] [background:linear-gradient(270deg,#717171,#c5c5c5)]" />
         <div className="iphone-cuerpo">
           <div className="iphone-pantalla">
             <div className="relative h-full overflow-hidden rounded-[calc(var(--u)*11.3)] bg-white text-teal-oscuro">
@@ -121,8 +121,8 @@ export function HeroEscena() {
                   <span className="block text-[0.85em] text-texto-2">{m.envio}</span>
                 </div>
               </div>
-              <p className="mx-[1em] mt-[0.8em] rounded-full bg-[#25d366] py-[0.55em] text-center text-[0.95em] font-bold">{m.pedir}</p>
-              <p className="mx-[1em] mt-[0.7em] rounded-[0.8em] bg-[#eef2f3] px-[0.8em] py-[0.55em] text-[0.9em] text-borde-control">{m.buscar}</p>
+              <p className="mx-[1em] mt-[0.8em] rounded-full bg-[#939393] py-[0.55em] text-center text-[0.95em] font-bold">{m.pedir}</p>
+              <p className="mx-[1em] mt-[0.7em] rounded-[0.8em] bg-[#f1f1f1] px-[0.8em] py-[0.55em] text-[0.9em] text-borde-control">{m.buscar}</p>
               <div className="grid grid-cols-2 gap-[0.7em] px-[1em] pt-[0.8em]">
                 {m.productos.map((p) => (
                   <div key={p.clave} className="rounded-[1em] border border-teal-oscuro p-[0.35em]">

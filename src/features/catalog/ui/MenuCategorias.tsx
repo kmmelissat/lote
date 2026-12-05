@@ -201,7 +201,7 @@ export function MenuCategorias() {
               ref={lista}
               onKeyDown={alTeclearLista}
               onMouseLeave={salirDeLista}
-              className="hidden w-64 shrink-0 flex-col overflow-y-auto bg-teal-fondo/40 p-2 [scrollbar-color:rgba(0,56,68,0.25)_transparent] [scrollbar-width:thin] md:flex"
+              className="hidden w-64 shrink-0 flex-col overflow-y-auto bg-teal-fondo/40 p-2 [scrollbar-color:rgba(41,41,41,0.25)_transparent] [scrollbar-width:thin] md:flex"
             >
               {RUBROS.map((r) => {
                 const { Icono, fondo } = ESTILO[r.id];

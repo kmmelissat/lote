@@ -5,7 +5,7 @@ import { enlaceFacebook, enlaceInstagram, enlaceTiktok, enlaceWhatsApp } from ".
 
 // WhatsApp lleva su verde para que se reconozca al instante; plano, sin la sombra dura, para no competir con lo demás.
 const whatsappVerde =
-  "inline-flex h-12 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-[#1faa53] bg-white px-6 font-bold text-[#14803c] transition-colors duration-150 hover:bg-[#25D366]/10";
+  "inline-flex h-12 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-[#777777] bg-white px-6 font-bold text-[#585858] transition-colors duration-150 hover:bg-[#939393]/10";
 // Secundario: contorno y más bajo, para que "Agregar al carrito" sea lo principal de la página.
 const whatsappSecundario =
   "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-teal-oscuro/30 bg-white px-4 text-sm font-bold text-teal-oscuro transition-colors hover:bg-accion/20";
@@ -84,7 +84,7 @@ export function BotonesChat({
     <div className={`flex items-center gap-3 ${ancho && unaRed ? "" : "flex-wrap"}`}>
       {wa && (
         <a href={wa} target="_blank" rel="noreferrer" className={`${secundario ? whatsappSecundario : whatsappVerde} ${ancho ? (unaRed ? "min-w-0 flex-1" : "w-full") : ""}`}>
-          <IconoWhatsApp className={secundario ? "size-4 shrink-0 text-[#1faa53]" : "size-5 shrink-0 text-[#1faa53]"} />
+          <IconoWhatsApp className={secundario ? "size-4 shrink-0 text-[#777777]" : "size-5 shrink-0 text-[#777777]"} />
           {textos.vitrina.pedirWhatsApp}
         </a>
       )}

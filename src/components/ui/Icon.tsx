@@ -125,10 +125,9 @@ const iconos = {
   explorar: Compass,
 } as const;
 
-/** El ícono del asistente (Punch AI): una imagen a color, no un trazo; ignora el color del texto. */
+/** El ícono del asistente (Punch AI): un globo de chat mientras no hay marca. */
 function IconoPunchAi({ className }: LucideProps) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/punch-ai-icon.svg" alt="" aria-hidden="true" className={className} />;
+  return <MessageCircle aria-hidden="true" className={className} />;
 }
 
 export type NombreIcono = keyof typeof iconos;

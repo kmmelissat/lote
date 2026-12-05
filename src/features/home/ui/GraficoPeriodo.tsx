@@ -6,9 +6,9 @@ import { Panel } from "./Panel";
 
 export type PuntoGrafico = { etiqueta: string; vendido: number; gastos: number; pedidos: number };
 
-const VENDIDO = "#8fd6f4";
-const GASTOS = "#f7c7d7";
-const NETO = "#0f766e";
+const VENDIDO = "#a3a3a3";
+const GASTOS = "#d9d9d9";
+const NETO = "#171717";
 
 // Con muchas barras los montos se pisarían: solo se escriben cuando caben
 const MAX_CON_MONTOS = 10;
