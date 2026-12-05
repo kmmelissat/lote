@@ -15,14 +15,47 @@ export const landing = {
     "El Salvador",
   ],
   saltar: "Saltar al contenido",
+  construccion: {
+    etiqueta: "En construcción",
+    titulo: "Punch todavía se está construyendo",
+    texto:
+      "Es una versión beta, en pruebas y sin marca definitiva. Algunas cosas pueden cambiar o fallar. Si encontrás un error o te interesa el proyecto, escribinos a",
+    correo: "kmmelissat@gmail.com",
+    funciones: "Lo que podés hacer hoy",
+    grupos: [
+      {
+        titulo: "Productos",
+        items: [
+          "Crear productos desde una foto, con ayuda de la IA",
+          "Variantes, costos y ganancia por producto",
+          "Importar desde CSV o Google Sheets",
+        ],
+      },
+      {
+        titulo: "Ventas y pedidos",
+        items: [
+          "Apartar, vender y cobrar completo o por abonos",
+          "Vender en persona, con caja y código de barras",
+          "Ofertas, promociones y descuentos",
+          "Envíos y seguimiento del pedido para tu cliente",
+        ],
+      },
+      {
+        titulo: "Dinero",
+        items: ["Balance, cuentas, tarjetas y deudas", "Movimientos, gastos y ganancia"],
+      },
+      {
+        titulo: "Tu tienda",
+        items: ["Tienda en línea con tu propio enlace", "Aparecer en el Marketplace", "Clientes con su historial y saldo", "Equipo con roles"],
+      },
+      {
+        titulo: "Asistente",
+        items: ["Un chat para apartar, anotar gastos y consultar tus cuentas, con opción de deshacer"],
+      },
+    ],
+  },
   menu: "Secciones",
-  enlaces: [
-    { href: "/marketplace", etiqueta: "Marketplace" },
-    { href: "#como", etiqueta: "Cómo funciona" },
-    { href: "#funciones", etiqueta: "Funciones" },
-    { href: "#precios", etiqueta: "Precios" },
-    { href: "#preguntas", etiqueta: "Preguntas" },
-  ],
+  enlaces: [{ href: "/marketplace", etiqueta: "Marketplace" }],
   entrar: "Entrar",
   empezar: "Empezar gratis",
   irAlPanel: "Ir a mi panel",

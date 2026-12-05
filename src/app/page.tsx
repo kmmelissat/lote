@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Encabezado } from "@/features/landing/ui/Encabezado";
-import { LandingMas } from "@/features/landing/ui/mas/LandingMas";
-import { Pie } from "@/features/landing/ui/marca/Pie";
 import { JsonLd } from "@/lib/jsonld";
 import { urlSitio } from "@/lib/sitio";
 import { createClient } from "@/lib/supabase/server";
@@ -17,68 +16,69 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Datos estructurados: qué es Punch (una aplicación gratis para empezar) y sus preguntas frecuentes, para los buscadores.
+// Datos estructurados: qué es Punch (una aplicación gratis para empezar), para los buscadores.
 const datosEstructurados = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: textos.nombre,
-      description: textos.landing.descripcion,
-      url: urlSitio,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      inLanguage: "es",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: textos.landing.preguntas.items.map((i) => ({
-        "@type": "Question",
-        name: i.p,
-        acceptedAnswer: { "@type": "Answer", text: i.r },
-      })),
-    },
-  ],
+  "@type": "SoftwareApplication",
+  name: textos.nombre,
+  description: textos.landing.descripcion,
+  url: urlSitio,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  inLanguage: "es",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 
-// La landing se ve sin sesión. Si la persona ya entró, los botones la llevan a su panel en vez del login.
-export default async function Landing() {
+const t = textos.landing.construccion;
+
+// La portada se ve sin sesión: avisa que Punch está en construcción y lista lo que ya funciona.
+export default async function Portada() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  const conSesion = Boolean(data?.claims);
-  const M = LandingMas;
 
   return (
-    <>
+    <div className="min-h-dvh bg-superficie">
       <JsonLd datos={datosEstructurados} />
-      <a
-        href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-30 focus:rounded-xl focus:bg-teal focus:px-4 focus:py-3 focus:text-white"
-      >
-        {textos.landing.saltar}
-      </a>
-      <Encabezado conSesion={conSesion} />
-      <main id="contenido" className="overflow-x-clip">
-        <M.Hero conSesion={conSesion} />
-        <M.Cinta />
-        <M.Problema />
-        <M.Ola de="var(--color-rosa-palido, #f0f0f0)" a="var(--color-celeste-palido, #f0f0f0)" />
-        <M.Pasos />
-        <M.Ola de="var(--color-celeste-palido, #f0f0f0)" a="white" />
-        <M.Funciones />
-        <M.Ola de="white" a="var(--color-mango, #acacac)" />
-        <M.Buscar />
-        <M.Ola de="var(--color-mango, #acacac)" a="var(--color-crema, #f8f8f8)" />
-        <M.Principios />
-        <M.Ola de="var(--color-crema, #f8f8f8)" a="var(--color-limon, #dfdfdf)" />
-        <M.Precios conSesion={conSesion} />
-        <M.Ola de="var(--color-limon, #dfdfdf)" a="var(--color-celeste-palido, #f0f0f0)" />
-        <M.Preguntas />
-        <M.Ola de="var(--color-celeste-palido, #f0f0f0)" a="var(--color-teal-oscuro, #292929)" />
-        <M.Cierre conSesion={conSesion} />
+      <Encabezado conSesion={Boolean(data?.claims)} />
+      <main className="mx-auto flex w-full max-w-4xl flex-col gap-10 px-4 py-12">
+        <section className="flex flex-col items-start gap-3 rounded-[24px] border border-dashed border-borde-control bg-gris-50 p-6 md:p-8">
+          <span className="rounded-lg border border-linea bg-superficie px-2 py-1 text-xs font-medium uppercase tracking-wide">{t.etiqueta}</span>
+          <h1 className="text-2xl font-semibold md:text-3xl">{t.titulo}</h1>
+          <p className="max-w-2xl text-texto-2">
+            {t.texto}{" "}
+            <a href={`mailto:${t.correo}`} className="font-medium text-texto underline">
+              {t.correo}
+            </a>
+            .
+          </p>
+        </section>
+
+        <section className="flex flex-col gap-4">
+          <h2 className="text-xl font-semibold">{t.funciones}</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            {t.grupos.map((g) => (
+              <div key={g.titulo} className="rounded-[24px] border border-linea p-5">
+                <h3 className="font-semibold">{g.titulo}</h3>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-texto-2">
+                  {g.items.map((i) => (
+                    <li key={i}>{i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Google pide que la portada enlace la política de privacidad (verificación de OAuth) */}
+        <footer className="flex gap-4 border-t border-linea pt-6 text-sm text-texto-2">
+          <Link href="/privacidad" className="underline">
+            {textos.pie.privacidad}
+          </Link>
+          <Link href="/terminos" className="underline">
+            {textos.pie.terminos}
+          </Link>
+        </footer>
       </main>
-      <Pie />
-    </>
+    </div>
   );
 }
